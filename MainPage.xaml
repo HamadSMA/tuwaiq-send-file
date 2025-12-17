@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="localDrop.MainPage"
+             BackgroundColor="{DynamicResource PageBackgroundColor}">
+    <Grid Padding="32" RowSpacing="16">
+        <Grid.GestureRecognizers>
+            <DropGestureRecognizer AllowDrop="True"
+                                   Drop="OnDrop" />
+        </Grid.GestureRecognizers>
+        <VerticalStackLayout x:Name="RootStack"
+                             HorizontalOptions="CenterAndExpand"
+                             VerticalOptions="CenterAndExpand"
+                             Spacing="12"
+                             MaximumWidthRequest="520">
+            <Label Text="Local File Drop 📡"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{DynamicResource TitleTextColor}" />
+            <Label Text="Send files over local Wi-Fi using a QR code"
+                   FontSize="16"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{DynamicResource SubtitleTextColor}" />
+            <Button Text="Select File"
+                    Clicked="OnSelectFile"
+                    HorizontalOptions="Fill"
+                    HeightRequest="54"
+                    BackgroundColor="{DynamicResource PrimaryButtonBackgroundColor}"
+                    TextColor="{DynamicResource PrimaryButtonTextColor}"
+                    CornerRadius="12" />
+            <Label x:Name="FileNameLabel"
+                   Text="No file selected"
+                   FontSize="14"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{DynamicResource SecondaryTextColor}" />
+            <Border BackgroundColor="{DynamicResource CardBackgroundColor}"
+                    Stroke="{DynamicResource CardBorderColor}"
+                    Padding="24"
+                    HeightRequest="240"
+                    HorizontalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <Grid>
+                    <Image x:Name="QrImage"
+                           Aspect="AspectFit" />
+                </Grid>
+            </Border>
+            <Label x:Name="UrlLabel"
+                   Text="http://localhost:5000/download"
+                   FontSize="14"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{DynamicResource UrlTextColor}" />
+            <Button Text="Copy Link"
+                    Clicked="OnCopyLink"
+                    HorizontalOptions="Center"
+                    WidthRequest="140"
+                    HeightRequest="40"
+                    BackgroundColor="{DynamicResource CopyButtonBackgroundColor}"
+                    TextColor="{DynamicResource CopyButtonTextColor}"
+                    CornerRadius="10" />
+            <Button x:Name="ThemeButton"
+                    Text="Switch to Light Theme"
+                    Clicked="OnToggleTheme"
+                    HorizontalOptions="Center"
+                    WidthRequest="160"
+                    HeightRequest="40"
+                    BackgroundColor="{DynamicResource ThemeButtonBackgroundColor}"
+                    TextColor="{DynamicResource ThemeButtonTextColor}"
+                    CornerRadius="10" />
+            <Label x:Name="ProgressLabel"
+                   Text="Waiting for transfers"
+                   FontSize="13"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{DynamicResource ProgressTextColor}" />
+            <Border BackgroundColor="{DynamicResource HistoryBackgroundColor}"
+                    Stroke="{DynamicResource HistoryBorderColor}"
+                    Padding="16"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Margin="0,12,0,0">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Recent files"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{DynamicResource TitleTextColor}" />
+                    <CollectionView ItemsSource="{Binding History}"
+                                    SelectionMode="None"
+                                    HeightRequest="180">
+                        <CollectionView.EmptyView>
+                            <Label Text="No recent files yet"
+                                   FontSize="14"
+                                   TextColor="{DynamicResource EmptyStateTextColor}"
+                                   HorizontalTextAlignment="Center" />
+                        </CollectionView.EmptyView>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto"
+                                      Padding="4,6">
+                                    <Label Text="{Binding Name}"
+                                           TextColor="{DynamicResource SecondaryTextColor}"
+                                           FontSize="14"
+                                           VerticalOptions="Center" />
+                                    <Button Text="Share again"
+                                            Clicked="OnHistoryShare"
+                                            CommandParameter="{Binding .}"
+                                            Grid.Column="1"
+                                            HeightRequest="32"
+                                            Padding="12,0"
+                                            BackgroundColor="{DynamicResource PrimaryButtonBackgroundColor}"
+                                            TextColor="{DynamicResource PrimaryButtonTextColor}"
+                                            CornerRadius="8" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
